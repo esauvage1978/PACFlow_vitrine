@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+
+
+<text x="70" y="70" font-family="Arial" font-size="36" font-weight="700" fill="#0F2345">PACFLOW — KIT DE MARQUE V4</text>
+<g transform="translate(50,120) scale(.75)">
+<g id="pacflow-symbol" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- roof -->
+  <path d="M180 112 L300 24 L430 122 L430 190" stroke="#0F2345" stroke-width="13"/>
+  <!-- baseline -->
+  <path d="M92 388 H500" stroke="#0F2345" stroke-width="10"/>
+
+  <!-- clipboard -->
+  <rect x="112" y="142" width="152" height="232" rx="17" stroke="#0F2345" stroke-width="11"/>
+  <path d="M160 142 v-13 c0-18 14-32 32-32 h2 c18 0 32 14 32 32 v13" stroke="#0F2345" stroke-width="11"/>
+  <rect x="151" y="123" width="84" height="37" rx="8" fill="#0F2345" stroke="#0F2345" stroke-width="3"/>
+  <circle cx="193" cy="123" r="10" fill="#FFFFFF" stroke="#0F2345" stroke-width="7"/>
+
+  <!-- checklist -->
+  <path d="M138 205 l13 13 25-29" stroke="#39C487" stroke-width="9"/>
+  <path d="M138 258 l13 13 25-29" stroke="#39C487" stroke-width="9"/>
+  <path d="M138 311 l13 13 25-29" stroke="#39C487" stroke-width="9"/>
+  <path d="M191 205 h42 M191 258 h42 M191 311 h42" stroke="#39C487" stroke-width="8"/>
+
+  <!-- outdoor unit -->
+  <rect x="278" y="178" width="203" height="169" rx="12" stroke="#0F2345" stroke-width="11"/>
+  <circle cx="342" cy="262" r="50" stroke="#0F2345" stroke-width="9"/>
+  <circle cx="342" cy="262" r="8" fill="#0F2345"/>
+  <!-- fan -->
+  <path d="M342 213
+           C363 215 381 226 390 244
+           C368 236 351 241 342 262
+           C337 241 320 232 298 237
+           C309 220 326 212 342 213 Z" fill="#0F2345"/>
+  <path d="M391 262
+           C389 283 378 301 360 310
+           C368 288 363 271 342 262
+           C363 257 372 240 367 218
+           C384 229 392 246 391 262 Z" fill="#0F2345" opacity=".92"/>
+  <path d="M342 311
+           C321 309 303 298 294 280
+           C316 288 333 283 342 262
+           C347 283 364 292 386 287
+           C375 304 358 312 342 311 Z" fill="#0F2345" opacity=".88"/>
+
+  <!-- grille -->
+  <path d="M412 218 h42 M412 244 h42 M412 270 h42 M412 296 h42" stroke="#0F2345" stroke-width="7"/>
+  <!-- feet -->
+  <path d="M300 347 v34 M458 347 v34 M294 381 h171" stroke="#0F2345" stroke-width="9"/>
+</g></g>
+<text x="480" y="510" text-anchor="middle" font-family="Manrope, Avenir Next, Arial, sans-serif"
+ font-size="112" font-weight="500" letter-spacing="13.4">
+<tspan fill="#0F2345">PAC</tspan><tspan fill="#39C487">FLOW</tspan></text>
+<text x="480" y="570" text-anchor="middle" font-family="Manrope, Arial, sans-serif"
+ font-size="23" font-weight="700" letter-spacing="7.8" fill="#0F2345">
+VISITE <tspan fill="#39C487">•</tspan> ANALYSE <tspan fill="#39C487">•</tspan> SOLUTION</text>
+<rect x="850" y="110" width="650" height="330" rx="22" fill="#0F2345"/>
+<g transform="translate(840,110) scale(.62)">
+<g id="pacflow-symbol" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- roof -->
+  <path d="M180 112 L300 24 L430 122 L430 190" stroke="#FFFFFF" stroke-width="13"/>
+  <!-- baseline -->
+  <path d="M92 388 H500" stroke="#FFFFFF" stroke-width="10"/>
+
+  <!-- clipboard -->
+  <rect x="112" y="142" width="152" height="232" rx="17" stroke="#FFFFFF" stroke-width="11"/>
+  <path d="M160 142 v-13 c0-18 14-32 32-32 h2 c18 0 32 14 32 32 v13" stroke="#FFFFFF" stroke-width="11"/>
+  <rect x="151" y="123" width="84" height="37" rx="8" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3"/>
+  <circle cx="193" cy="123" r="10" fill="#0F2345" stroke="#FFFFFF" stroke-width="7"/>
+
+  <!-- checklist -->
+  <path d="M138 205 l13 13 25-29" stroke="#39C487" stroke-width="9"/>
+  <path d="M138 258 l13 13 25-29" stroke="#39C487" stroke-width="9"/>
+  <path d="M138 311 l13 13 25-29" stroke="#39C487" stroke-width="9"/>
+  <path d="M191 205 h42 M191 258 h42 M191 311 h42" stroke="#39C487" stroke-width="8"/>
+
+  <!-- outdoor unit -->
+  <rect x="278" y="178" width="203" height="169" rx="12" stroke="#FFFFFF" stroke-width="11"/>
+  <circle cx="342" cy="262" r="50" stroke="#FFFFFF" stroke-width="9"/>
+  <circle cx="342" cy="262" r="8" fill="#FFFFFF"/>
+  <!-- fan -->
+  <path d="M342 213
+           C363 215 381 226 390 244
+           C368 236 351 241 342 262
+           C337 241 320 232 298 237
+           C309 220 326 212 342 213 Z" fill="#FFFFFF"/>
+  <path d="M391 262
+           C389 283 378 301 360 310
+           C368 288 363 271 342 262
+           C363 257 372 240 367 218
+           C384 229 392 246 391 262 Z" fill="#FFFFFF" opacity=".92"/>
+  <path d="M342 311
+           C321 309 303 298 294 280
+           C316 288 333 283 342 262
+           C347 283 364 292 386 287
+           C375 304 358 312 342 311 Z" fill="#FFFFFF" opacity=".88"/>
+
+  <!-- grille -->
+  <path d="M412 218 h42 M412 244 h42 M412 270 h42 M412 296 h42" stroke="#FFFFFF" stroke-width="7"/>
+  <!-- feet -->
+  <path d="M300 347 v34 M458 347 v34 M294 381 h171" stroke="#FFFFFF" stroke-width="9"/>
+</g></g>
+<text x="1220" y="330" text-anchor="middle" font-family="Manrope, Avenir Next, Arial, sans-serif"
+ font-size="78" font-weight="500" letter-spacing="9.4">
+<tspan fill="#FFFFFF">PAC</tspan><tspan fill="#39C487">FLOW</tspan></text>
+<text x="1220" y="380" text-anchor="middle" font-family="Manrope, Arial, sans-serif"
+ font-size="16" font-weight="700" letter-spacing="5.4" fill="#FFFFFF">
+VISITE <tspan fill="#39C487">•</tspan> ANALYSE <tspan fill="#39C487">•</tspan> SOLUTION</text>
+<text x="70" y="700" font-family="Arial" font-size="30" font-weight="700" fill="#0F2345">DÉCLINAISONS</text>
+<text x="70" y="755" font-family="Arial" font-size="24" fill="#0F2345">Verticale • Horizontale • Titre seul • Icône seule • App • Favicon • Social</text>
+<circle cx="110" cy="850" r="48" fill="#0F2345"/><text x="180" y="860" font-family="Arial" font-size="28" fill="#0F2345">#0F2345</text>
+<circle cx="520" cy="850" r="48" fill="#39C487"/><text x="590" y="860" font-family="Arial" font-size="28" fill="#0F2345">#39C487</text>
+
+</svg>

@@ -1,0 +1,4 @@
+Contact: mailto:security@pacflow.fr
+Preferred-Languages: fr, en
+Canonical: https://pacflow.fr/.well-known/security.txt
+Policy: https://pacflow.fr/fr

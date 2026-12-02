@@ -1,0 +1,59 @@
+---
+import '../styles/global.css'
+import SiteHeader from '../components/SiteHeader.astro'
+import SiteFooter from '../components/SiteFooter.astro'
+import {
+  getLangFromUrl,
+  switchLocalePath,
+  useTranslations,
+  type Locale,
+} from '../i18n/ui'
+
+interface Props {
+  title: string
+  description: string
+  locale?: Locale
+}
+
+const { title, description } = Astro.props
+const locale = Astro.props.locale ?? getLangFromUrl(Astro.url)
+const t = useTranslations(locale)
+const pathname = Astro.url.pathname
+const canonical = new URL(pathname, Astro.site).toString()
+const alternateFr = new URL(switchLocalePath(locale, 'fr', pathname), Astro.site).toString()
+const alternateEn = new URL(switchLocalePath(locale, 'en', pathname), Astro.site).toString()
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#215AA9" />
+    <meta name="robots" content="index,follow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t('meta.siteName')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/pacflow-brand/07-social/og-image.svg', Astro.site).toString()} />
+    <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_GB'} />
+    <meta property="og:url" content={canonical} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={alternateFr} />
+    <link rel="alternate" hreflang="en" href={alternateEn} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/fr', Astro.site).toString()} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <SiteHeader locale={locale} />
+    <main>
+      <slot />
+    </main>
+    <SiteFooter locale={locale} />
+  </body>
+</html>

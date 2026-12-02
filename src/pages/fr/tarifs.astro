@@ -1,0 +1,16 @@
+---
+import PricingSection from '../../components/PricingSection.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { useTranslations } from '../../i18n/ui'
+
+const locale = 'fr' as const
+const t = useTranslations(locale)
+---
+
+<BaseLayout
+  locale={locale}
+  title={t('meta.pricingTitle')}
+  description={t('meta.pricingDescription')}
+>
+  <PricingSection locale={locale} />
+</BaseLayout>

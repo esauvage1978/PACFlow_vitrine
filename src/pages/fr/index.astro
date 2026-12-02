@@ -1,0 +1,22 @@
+---
+import Hero from '../../components/Hero.astro'
+import Pillars from '../../components/Pillars.astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { useTranslations } from '../../i18n/ui'
+
+const locale = 'fr' as const
+const t = useTranslations(locale)
+---
+
+<BaseLayout locale={locale} title={t('meta.homeTitle')} description={t('meta.homeDescription')}>
+  <Hero locale={locale} />
+  <Pillars locale={locale} />
+  <section class="section">
+    <div class="container">
+      <div class="value-band">
+        <h2>{t('value.title')}</h2>
+        <p>{t('value.text')}</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

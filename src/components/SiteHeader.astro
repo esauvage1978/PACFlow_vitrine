@@ -1,0 +1,46 @@
+---
+import {
+  getAppUrl,
+  localizedPath,
+  switchLocalePath,
+  useTranslations,
+  type Locale,
+} from '../i18n/ui'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+const pathname = Astro.url.pathname
+const homePath = localizedPath(locale, '')
+const pricingPath = localizedPath(locale, 'pricing')
+const appUrl = `${getAppUrl()}/connexion`
+const isHome = pathname === homePath || pathname === `${homePath}/`
+const isPricing = pathname === pricingPath || pathname === `${pricingPath}/`
+---
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-mark" href={homePath} aria-label={t('meta.siteName')}>
+      <img
+        class="brand-mark-logo"
+        src="/pacflow-brand/02-logo-horizontal/pacflow-horizontal-principal.svg"
+        alt={t('meta.siteName')}
+        width="180"
+        height="48"
+      />
+    </a>
+
+    <nav class="nav-links" aria-label="Main">
+      <a class="nav-text" href={homePath} aria-current={isHome ? 'page' : undefined}>{t('nav.home')}</a>
+      <a class="nav-text" href={pricingPath} aria-current={isPricing ? 'page' : undefined}>{t('nav.pricing')}</a>
+      <div class="lang-switch" aria-label={t('nav.lang')}>
+        <a href={switchLocalePath(locale, 'fr', pathname)} aria-current={locale === 'fr' ? 'true' : undefined}>FR</a>
+        <a href={switchLocalePath(locale, 'en', pathname)} aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
+      </div>
+      <a class="btn btn-primary" href={appUrl}>{t('nav.cta')}</a>
+    </nav>
+  </div>
+</header>

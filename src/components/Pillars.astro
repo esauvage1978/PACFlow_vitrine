@@ -1,0 +1,29 @@
+---
+import { en } from '../i18n/en'
+import { fr } from '../i18n/fr'
+import { useTranslations, type Locale } from '../i18n/ui'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+const items = locale === 'en' ? en.pillars.items : fr.pillars.items
+---
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">{t('pillars.title')}</h2>
+    <div class="pillars">
+      {
+        items.map((item) => (
+          <article class="pillar">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

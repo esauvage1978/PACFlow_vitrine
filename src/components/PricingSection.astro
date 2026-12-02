@@ -1,0 +1,174 @@
+---
+import PlanComparisonTable from './PlanComparisonTable.astro'
+import { PLANS, SMS_PACKS, formatPriceFromCents } from '../data/plans'
+import { getAppUrl, useTranslations, type Locale } from '../i18n/ui'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+const appUrl = `${getAppUrl()}/connexion`
+const sorted = [...PLANS].sort((a, b) => a.displayOrder - b.displayOrder)
+
+function planName(code: string) {
+  return t(`plans.${code}.name`)
+}
+
+function planDesc(code: string) {
+  return t(`plans.${code}.description`)
+}
+
+function formatLimit(value: number | null): string {
+  if (value === null) {
+    return t('pricing.unlimited')
+  }
+  return String(value)
+}
+---
+
+<section class="section">
+  <div class="container pricing-root">
+    <h1 class="section-title">{t('pricing.title')}</h1>
+    <p class="section-lead">{t('pricing.subtitle')}</p>
+
+    <div class="pricing-toggle" role="group" aria-label={t('pricing.monthly')}>
+      <input type="radio" name="billing-interval" id="interval-monthly" value="monthly" checked />
+      <input type="radio" name="billing-interval" id="interval-yearly" value="yearly" />
+      <label class="toggle-btn" for="interval-monthly">{t('pricing.monthly')}</label>
+      <label class="toggle-btn" for="interval-yearly">{t('pricing.yearly')}</label>
+    </div>
+
+    <div class="pricing-grid">
+      {
+        sorted.map((plan) => (
+          <article class:list={['plan', { 'plan--recommended': plan.isRecommended }]}>
+            {plan.isRecommended && <span class="plan-badge">{t('pricing.recommended')}</span>}
+            <h3>{planName(plan.code)}</h3>
+            <p class="plan-desc">{planDesc(plan.code)}</p>
+
+            <div class="plan-price plan-price--monthly">
+              <strong>{formatPriceFromCents(plan.monthlyPrice, locale)}</strong>
+              <span>{t('pricing.perMonth')}</span>
+            </div>
+            <div class="plan-price plan-price--yearly">
+              <strong>{formatPriceFromCents(plan.yearlyPrice, locale)}</strong>
+              <span>{t('pricing.perYear')}</span>
+            </div>
+            <p class="plan-savings plan-savings--yearly">{t('pricing.twoMonthsFree')}</p>
+
+            <ul class="plan-limits">
+              <li>
+                <span>{t('limits.max_users')}</span>
+                <strong>{formatLimit(plan.limits.maxUsers)}</strong>
+              </li>
+              <li>
+                <span>{t('limits.max_active_projects')}</span>
+                <strong>{formatLimit(plan.limits.maxActiveProjects)}</strong>
+              </li>
+              <li>
+                <span>{t('limits.max_mailboxes')}</span>
+                <strong>{formatLimit(plan.limits.maxMailboxes)}</strong>
+              </li>
+              <li>
+                <span>{t('limits.max_sms_per_month')}</span>
+                <strong>{formatLimit(plan.limits.maxSmsPerMonth)}</strong>
+              </li>
+            </ul>
+
+            <ul class="plan-features">
+              {plan.highlightKeys.map((key) => (
+                <li>{t(`features.${key}`)}</li>
+              ))}
+            </ul>
+
+            <a class="btn btn-primary" href={appUrl}>
+              {t('pricing.cta')}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="sms-packs">
+      <h3>{t('pricing.smsPacksTitle')}</h3>
+      <p>{t('pricing.smsPacksIntro')}</p>
+      <table>
+        <thead>
+          <tr>
+            <th>{locale === 'en' ? 'Top-up' : 'Recharge'}</th>
+            <th>{locale === 'en' ? 'Price excl. VAT' : 'Prix HT'}</th>
+            <th>{locale === 'en' ? 'Availability' : 'Disponibilité'}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            SMS_PACKS.map((pack) => (
+              <tr>
+                <td>{t('pricing.smsCredits').replace('{count}', String(pack.credits))}</td>
+                <td>{formatPriceFromCents(pack.priceHtCents, locale)}</td>
+                <td>{t('pricing.smsRestricted')}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <PlanComparisonTable locale={locale} />
+
+    <p class="section-lead" style="margin-top: 1.5rem;">{t('pricing.note')}</p>
+  </div>
+</section>
+
+<style>
+  .pricing-toggle input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .pricing-toggle {
+    display: inline-flex;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    margin-bottom: 1.75rem;
+    gap: 0.15rem;
+  }
+
+  .pricing-toggle .toggle-btn {
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.88rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .pricing-root:has(#interval-monthly:checked) label[for='interval-monthly'],
+  .pricing-root:has(#interval-yearly:checked) label[for='interval-yearly'] {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .plan-price--yearly,
+  .plan-savings--yearly {
+    display: none;
+  }
+
+  .pricing-root:has(#interval-yearly:checked) .plan-price--monthly {
+    display: none;
+  }
+
+  .pricing-root:has(#interval-yearly:checked) .plan-price--yearly {
+    display: flex;
+  }
+
+  .pricing-root:has(#interval-yearly:checked) .plan-savings--yearly {
+    display: block;
+  }
+</style>

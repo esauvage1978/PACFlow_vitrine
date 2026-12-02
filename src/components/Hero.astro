@@ -1,0 +1,30 @@
+---
+import { getAppUrl, localizedPath, useTranslations, type Locale } from '../i18n/ui'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+const appUrl = `${getAppUrl()}/connexion`
+const pricingPath = localizedPath(locale, 'pricing')
+---
+
+<section class="hero">
+  <div class="hero-inner">
+    <img
+      class="hero-brand-logo"
+      src="/pacflow-brand/01-logo-principal/pacflow-principal.svg"
+      alt={t('meta.siteName')}
+      width="420"
+      height="280"
+    />
+    <h1>{t('hero.headline')}</h1>
+    <p class="hero-support">{t('hero.support')}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={appUrl}>{t('hero.ctaPrimary')}</a>
+      <a class="btn btn-ghost" href={pricingPath}>{t('hero.ctaSecondary')}</a>
+    </div>
+  </div>
+</section>

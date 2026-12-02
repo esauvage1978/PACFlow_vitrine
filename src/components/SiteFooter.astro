@@ -1,0 +1,20 @@
+---
+import { getAppUrl, useTranslations, type Locale } from '../i18n/ui'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = useTranslations(locale)
+const year = new Date().getFullYear()
+const rights = t('footer.rights').replace('{year}', String(year))
+const appUrl = `${getAppUrl()}/connexion`
+---
+
+<footer class="site-footer">
+  <div class="container site-footer-inner">
+    <p>{rights}</p>
+    <a href={appUrl}>{t('footer.app')}</a>
+  </div>
+</footer>

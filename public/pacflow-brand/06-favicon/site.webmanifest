@@ -1,0 +1,16 @@
+{
+  "name": "PACFLOW",
+  "short_name": "PACFLOW",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#0F2345",
+  "background_color": "#FFFFFF",
+  "display": "standalone",
+  "start_url": "/"
+}

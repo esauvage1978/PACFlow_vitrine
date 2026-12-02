@@ -1,0 +1,4 @@
+Typographie recommandée : Manrope
+Titres : Manrope Bold / SemiBold
+Textes : Manrope Regular / Medium
+Police de remplacement : Arial ou sans-serif
