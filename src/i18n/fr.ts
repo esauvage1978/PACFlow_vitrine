@@ -123,6 +123,9 @@ export const fr = {
     smsPacks: 'Achat de recharges SMS',
   },
   footer: {
+    legalNav: 'Informations légales',
+    legal: 'Mentions légales',
+    privacy: 'Politique de confidentialité',
     rights: '© {year} PACFLOW. Tous droits réservés.',
     app: 'Espace application',
   },

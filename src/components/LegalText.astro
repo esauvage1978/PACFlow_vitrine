@@ -1,0 +1,20 @@
+---
+interface Props {
+  text: string
+}
+
+const { text } = Astro.props
+const parts = text.split(/(\[À COMPLÉTER : [^\]]+\])/g)
+---
+
+{parts.map((part) => (part.startsWith('[À COMPLÉTER : ') ? <mark>{part}</mark> : part))}
+
+<style>
+  mark {
+    padding: 0.1em 0.3em;
+    border-radius: 4px;
+    background: #fff0a8;
+    color: #4a3500;
+    font-weight: 700;
+  }
+</style>

@@ -1,5 +1,5 @@
 ---
-import { getAppUrl, useTranslations, type Locale } from '../i18n/ui'
+import { getAppUrl, localizedPath, useTranslations, type Locale } from '../i18n/ui'
 
 interface Props {
   locale: Locale
@@ -15,6 +15,29 @@ const appUrl = `${getAppUrl()}/connexion`
 <footer class="site-footer">
   <div class="container site-footer-inner">
     <p>{rights}</p>
-    <a href={appUrl}>{t('footer.app')}</a>
+    <div class="site-footer-links">
+      <nav aria-label={t('footer.legalNav')}>
+        <a href={localizedPath(locale, 'legal')}>{t('footer.legal')}</a>
+        <a href={localizedPath(locale, 'privacy')}>{t('footer.privacy')}</a>
+      </nav>
+      <a href={appUrl}>{t('footer.app')}</a>
+    </div>
   </div>
 </footer>
+
+<style>
+  .site-footer-links,
+  .site-footer-links nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .site-footer a:hover,
+  .site-footer a:focus-visible {
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+</style>

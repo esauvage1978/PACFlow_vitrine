@@ -1,0 +1,154 @@
+---
+import { legalEn } from '../i18n/legal-en'
+import { legalFr } from '../i18n/legal-fr'
+import { getAppUrl, localizedPath, type Locale } from '../i18n/ui'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import LegalText from './LegalText.astro'
+
+interface Props {
+  locale: Locale
+  page: 'legal' | 'privacy'
+}
+
+const { locale, page } = Astro.props
+const dictionary = locale === 'fr' ? legalFr : legalEn
+const document = dictionary[page]
+---
+
+<BaseLayout locale={locale} title={`${document.title} — PACFLOW`} description={document.description}>
+  <article class="section">
+    <div class="container legal-page">
+      <h1 class="section-title">{document.title}</h1>
+      <p class="legal-updated">{dictionary.updated}</p>
+
+      {
+        document.sections.map((section) => (
+          <section class="legal-section">
+            <h2>{section.title}</h2>
+            {section.blocks.map((block) => {
+              if ('paragraph' in block) {
+                return (
+                  <p>
+                    <LegalText text={block.paragraph} />
+                  </p>
+                )
+              }
+              if ('list' in block) {
+                return (
+                  <ul>
+                    {block.list.map((item) => (
+                      <li>
+                        <LegalText text={item} />
+                      </li>
+                    ))}
+                  </ul>
+                )
+              }
+              if ('details' in block) {
+                return (
+                  <dl>
+                    {block.details.map((detail) => (
+                      <div>
+                        <dt>{detail.label}</dt>
+                        <dd>
+                          {detail.href ? (
+                            <a href={detail.href}>
+                              <LegalText text={detail.value} />
+                            </a>
+                          ) : (
+                            <LegalText text={detail.value} />
+                          )}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )
+              }
+              const link =
+                'link' in block
+                  ? block.link
+                  : 'pageLink' in block
+                    ? { label: block.pageLink.label, href: localizedPath(locale, block.pageLink.page) }
+                    : { label: block.appLink.label, href: `${getAppUrl()}/connexion` }
+              return (
+                <p>
+                  <a href={link.href}>{link.label}</a>
+                </p>
+              )
+            })}
+          </section>
+        ))
+      }
+
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    max-width: 48rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .legal-updated {
+    margin: 0 0 2.5rem;
+    color: var(--muted);
+  }
+
+  .legal-section + .legal-section {
+    margin-top: 2.25rem;
+  }
+
+  h2 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+    color: var(--navy);
+  }
+
+  p,
+  ul,
+  dl {
+    margin: 0 0 1rem;
+  }
+
+  ul {
+    padding-left: 1.4rem;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: minmax(10rem, 14rem) 1fr;
+    gap: 0.25rem 1rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  dt {
+    font-weight: 700;
+    color: var(--navy-deep);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  a {
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--navy-deep);
+  }
+
+
+  @media (max-width: 600px) {
+    dl > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -35,14 +35,29 @@ export function useTranslations(locale: Locale) {
   }
 }
 
-export function localizedPath(locale: Locale, path: '' | 'pricing'): string {
-  if (path === 'pricing') {
-    return locale === 'fr' ? '/fr/tarifs' : '/en/pricing'
-  }
-  return locale === 'fr' ? '/fr' : '/en'
+const localizedPaths = {
+  '': { fr: '/fr', en: '/en' },
+  pricing: { fr: '/fr/tarifs', en: '/en/pricing' },
+  legal: { fr: '/fr/mentions-legales', en: '/en/legal-notice' },
+  privacy: { fr: '/fr/confidentialite', en: '/en/privacy' },
+} as const satisfies Record<string, Record<Locale, string>>
+
+export type SitePath = keyof typeof localizedPaths
+
+export function localizedPath(locale: Locale, path: SitePath): string {
+  return localizedPaths[path][locale]
 }
 
 export function switchLocalePath(currentLocale: Locale, targetLocale: Locale, pathname: string): string {
+  const normalized = pathname.replace(/\/+$/, '')
+  const current = (Object.keys(localizedPaths) as SitePath[]).find(
+    (path) => localizedPaths[path][currentLocale] === normalized,
+  )
+
+  if (current !== undefined) {
+    return localizedPath(targetLocale, current)
+  }
+
   const isPricing =
     pathname.includes('/tarifs') || pathname.includes('/pricing')
   return localizedPath(targetLocale, isPricing ? 'pricing' : '')

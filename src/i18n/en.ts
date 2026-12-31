@@ -123,6 +123,9 @@ export const en = {
     smsPacks: 'SMS top-up purchase',
   },
   footer: {
+    legalNav: 'Legal information',
+    legal: 'Legal notice',
+    privacy: 'Privacy policy',
     rights: '© {year} PACFLOW. All rights reserved.',
     app: 'Application space',
   },
