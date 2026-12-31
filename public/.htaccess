@@ -1,0 +1,47 @@
+# Configuration Apache pour o2switch
+<IfModule mod_dir.c>
+  DirectorySlash Off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS et nom de domaine canonique
+  RewriteCond %{HTTPS} =off [NC]
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://pacflow.fr%{REQUEST_URI} [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^www\.pacflow\.fr(?::[0-9]+)?$ [NC]
+  RewriteRule ^ https://pacflow.fr%{REQUEST_URI} [R=301,L]
+
+  # La racine renvoie vers la langue par défaut
+  RewriteRule ^$ https://pacflow.fr/fr [R=301,L]
+
+  # Supprimer les doublons en index.html sur les requêtes externes
+  RewriteCond %{THE_REQUEST} \s/+index\.html(?:[\s?]) [NC]
+  RewriteRule ^index\.html$ https://pacflow.fr/fr [R=301,L]
+
+  RewriteCond %{THE_REQUEST} \s/+[^\s?]+/index\.html(?:[\s?]) [NC]
+  RewriteRule ^(.+)/index\.html$ https://pacflow.fr/$1 [R=301,L]
+
+  # /fr/tarifs/ -> /fr/tarifs, conformément aux URL canoniques
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}index.html -f
+  RewriteRule ^(.+)/+$ https://pacflow.fr/$1 [R=301,L]
+
+  # Servir la page sans rediriger vers une URL avec slash final
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+  RewriteRule ^(.+[^/])$ /$1/index.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set X-DNS-Prefetch-Control "off"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+</IfModule>

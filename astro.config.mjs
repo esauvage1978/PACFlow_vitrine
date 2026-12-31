@@ -6,7 +6,15 @@ import { defineConfig } from 'astro/config'
 export default defineConfig({
   site: 'https://pacflow.fr',
   trailingSlash: 'never',
-  integrations: [sitemap()],
+  build: {
+    format: 'directory',
+  },
+  integrations: [
+    sitemap({
+      // La racine redirige vers /fr et porte un noindex.
+      filter: (page) => new URL(page).pathname !== '/',
+    }),
+  ],
   i18n: {
     defaultLocale: 'fr',
     locales: ['fr', 'en'],

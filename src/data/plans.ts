@@ -3,7 +3,7 @@
  * et PlanComparisonTable du frontend.
  * Montants en centimes HT.
  */
-import smsRechargePacks from '../../../shared/pricing/sms-recharge-packs.json'
+import smsRechargePacks from './sms-recharge-packs.json'
 
 export type PlanCode = 'ESSENTIAL' | 'PROFESSIONAL' | 'ENTERPRISE'
 
