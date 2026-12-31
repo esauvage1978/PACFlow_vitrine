@@ -1,4 +1,4 @@
-import { HOST, LEGAL_PENDING, PUBLISHER } from '../data/legal'
+import { HOST, LEGAL_PENDING, PUBLISHER, RETENTION } from '../data/legal'
 import type { LegalDictionary } from './legal-types'
 
 export const legalFr: LegalDictionary = {
@@ -157,9 +157,9 @@ export const legalFr: LegalDictionary = {
         blocks: [
           {
             details: [
-              { label: 'Journaux techniques du site', value: `${LEGAL_PENDING.serverLogs}` },
-              { label: 'E-mails de contact', value: `${LEGAL_PENDING.emails}` },
-              { label: 'Données de l’application', value: `${LEGAL_PENDING.appRetention}` },
+              { label: 'Journaux techniques du site', value: RETENTION.fr.serverLogs },
+              { label: 'E-mails de contact', value: RETENTION.fr.emails },
+              { label: 'Données de l’application', value: RETENTION.fr.appRetention },
               {
                 label: 'Stockage local de l’application',
                 value: 'Jusqu’à leur suppression par l’application (notamment à la déconnexion pour les données de session) ou par l’utilisateur depuis son navigateur.',

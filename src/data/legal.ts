@@ -19,9 +19,21 @@ export const HOST = {
   website: 'https://www.o2switch.fr',
 } as const
 
+export const RETENTION = {
+  fr: {
+    serverLogs: '12 mois à compter de leur collecte',
+    emails: '3 ans à compter du dernier échange',
+    appRetention:
+      'Pendant toute la durée de l’abonnement, puis suppression dans les 3 mois suivant la fin du contrat (sauf obligation légale contraire). Les factures et pièces comptables sont conservées 10 ans.',
+  },
+  en: {
+    serverLogs: '12 months from collection',
+    emails: '3 years from the last exchange',
+    appRetention:
+      'For the whole subscription period, then deleted within 3 months after the contract ends (unless the law requires otherwise). Invoices and accounting records are kept for 10 years.',
+  },
+} as const
+
 export const LEGAL_PENDING = {
-  serverLogs: '[À COMPLÉTER : durée de conservation des journaux techniques]',
-  emails: '[À COMPLÉTER : durée de conservation des e-mails]',
-  appRetention: '[À COMPLÉTER : durées de conservation des données de l’application]',
   appProviders: '[À COMPLÉTER : prestataires de l’application et éventuels transferts hors UE]',
 } as const

@@ -1,4 +1,4 @@
-import { HOST, LEGAL_PENDING, PUBLISHER } from '../data/legal'
+import { HOST, LEGAL_PENDING, PUBLISHER, RETENTION } from '../data/legal'
 import type { LegalDictionary } from './legal-types'
 
 export const legalEn: LegalDictionary = {
@@ -157,9 +157,9 @@ export const legalEn: LegalDictionary = {
         blocks: [
           {
             details: [
-              { label: 'Website technical logs', value: `${LEGAL_PENDING.serverLogs}` },
-              { label: 'Contact emails', value: `${LEGAL_PENDING.emails}` },
-              { label: 'Application data', value: `${LEGAL_PENDING.appRetention}` },
+              { label: 'Website technical logs', value: RETENTION.en.serverLogs },
+              { label: 'Contact emails', value: RETENTION.en.emails },
+              { label: 'Application data', value: RETENTION.en.appRetention },
               {
                 label: 'Application local storage',
                 value: 'Until deleted by the application (including when signing out, for session data) or by the user in their browser.',
